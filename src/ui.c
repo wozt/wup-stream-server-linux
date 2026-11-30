@@ -1967,7 +1967,9 @@ static void on_open_settings(GtkMenuItem *i, ui_t *u) {
 }
 
 static void on_quit(GtkMenuItem *i, gpointer data) {
-    (void)i; (void)data;
+    (void)i;
+    ui_t *u = data;
+    if (u && u->srv) server_request_stop(u->srv);
     gtk_main_quit();
 }
 
@@ -1986,7 +1988,7 @@ static void on_tray_popup(GtkStatusIcon *icon, guint button, guint time, gpointe
     gtk_menu_shell_append(GTK_MENU_SHELL(m), s);
     gtk_menu_shell_append(GTK_MENU_SHELL(m), gtk_separator_menu_item_new());
     GtkWidget *q = gtk_menu_item_new_with_label("Quit");
-    g_signal_connect(q, "activate", G_CALLBACK(on_quit), NULL);
+    g_signal_connect(q, "activate", G_CALLBACK(on_quit), u);
     gtk_menu_shell_append(GTK_MENU_SHELL(m), q);
     wup_i18n_translate_tree(m, u->i18n, NULL);
     gtk_widget_show_all(m);

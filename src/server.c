@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #define _DEFAULT_SOURCE
 #include "server.h"
 #include "capture.h"
@@ -627,9 +628,18 @@ void server_destroy(server_t *srv) {
     if (!srv) return;
     srv->want_stream = 0;
     srv->running = 0;
-    pthread_join(srv->th, NULL);
-    pthread_mutex_destroy(&srv->mtx);
-    free(srv);
+    /* Bounded join: if the stream thread is stuck inside a blocking call
+     * (X11, audio, uinput), do not hang process exit. main() returns and
+     * the OS reaps the thread; srv is intentionally leaked in that case
+     * because the thread may still touch it. */
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    ts.tv_nsec += 500L * 1000 * 1000; /* 500 ms */
+    if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+    if (pthread_timedjoin_np(srv->th, NULL, &ts) == 0) {
+        pthread_mutex_destroy(&srv->mtx);
+        free(srv);
+    }
 }
 
 void server_request_stream(server_t *srv) { srv->want_stream = 1; }
