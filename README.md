@@ -163,10 +163,12 @@ The first build downloads its pinned upstream code/x264 and linuxdeploy.
 For local AppImages, use `bash tools/build-appimage.sh` after setting
 `LINUXDEPLOY` to the path of the official linuxdeploy AppImage.
 
-## License 
+## License
 
-Same as upstream wup-stream where applicable; button icons are CC0
-(OpenGameArt "Controller Input Icons").
+[GNU General Public License v3.0](LICENSE) (GPLv3) — same as the upstream
+[wup-stream](https://github.com/ravensclawx/wup-stream) project this server
+links against. Third-party button icons are CC0
+([OpenGameArt "Controller Input Icons"](https://opengameart.org)).
 
 
 ## Optional: click-to-pick and low-overhead stream metrics (V9.8)

@@ -3,4 +3,4 @@ build/
 libx11*
 *.bak*
 dist/
-*.AppImage
+*.AppImage__pycache__/
